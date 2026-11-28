@@ -110,14 +110,14 @@ Edit `contents/ui/Pie.qml` to change visual defaults:
 | `minimizedOpacity` | 0.7 | Opacity of minimized windows |
 | `bgAlpha` | 0.72 | Background disc transparency |
 | `captionFontScale` | 1.5 | Caption font size multiplier |
-| `centerOnScreen` | false | Center the pie on screen instead of on cursor |
+| `centerOnScreen` | true | Center the pie on screen instead of on cursor |
 
 Or override in `main.qml` on the `Pie` instance:
 ```qml
 Pie {
     selectedScale: 1.1
     bgAlpha: 0.9
-    centerOnScreen: true
+    centerOnScreen: false
 }
 ```
 
