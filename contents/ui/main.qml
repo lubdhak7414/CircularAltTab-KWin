@@ -189,6 +189,7 @@ KWin.TabBoxSwitcher {
       pie.current =-1;
       pie.screenFit =1.0;
       tabBox.openAnchor =Qt.point(KWin.Workspace.cursorPos.x, KWin.Workspace.cursorPos.y);
+      pie.hoverOrigin =tabBox.openAnchor;
       pie.updateData();
       positionPie();
       wnd.visible =true;

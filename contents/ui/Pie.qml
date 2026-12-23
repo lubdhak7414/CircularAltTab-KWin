@@ -9,6 +9,8 @@ Rectangle {
   property alias model: pieces.model
   property int current: -1
   property var ringPieces: []
+  // cursor position when the pie opened, null once the mouse has moved; set by main.qml
+  property var hoverOrigin: null
 
   // user-tunable visual preferences
   property double selectedScale: 1.06
@@ -165,6 +167,13 @@ Rectangle {
     onPositionChanged: (mouse) => {
       mouse.accepted =false;
       if ( !containsMouse ) { return; }
+      // KWin's enter event carries bogus local coordinates, so an unmoved cursor
+      // must not override the keyboard selection when the pie opens under it
+      if ( pie.hoverOrigin ) {
+        const c =KWin.Workspace.cursorPos;
+        if ( c.x===pie.hoverOrigin.x && c.y===pie.hoverOrigin.y ) { return; }
+        pie.hoverOrigin =null;
+      }
       pie.current =getPieIdx(mouse.x, mouse.y);
     }
 
