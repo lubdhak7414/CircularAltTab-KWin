@@ -5,6 +5,8 @@ import org.kde.kwin as KWin
 KWin.TabBoxSwitcher {
   id: tabBox
 
+  property var openAnchor: null
+
   Window {
     id: wnd
     width: pie.implicitWidth
@@ -30,6 +32,8 @@ KWin.TabBoxSwitcher {
           onFinished: if ( pie.opacity===0.0 ) { wnd.visible =false; }
         }
       }
+
+      onImplicitWidthChanged: if ( tabBox.visible ) { requestReposition(); }
 
       onClicked: {
         // ignore clicks on the center hole / gaps (no piece under cursor)
@@ -128,38 +132,65 @@ KWin.TabBoxSwitcher {
     }
   }
 
+  function naturalPieSize() {
+    const iR =pie.baseInRadius*pie.sizeFactor;
+    const rH =pie.baseRingHeight*pie.sizeFactor;
+    const sP =pie.baseRingSpacing*pie.sizeFactor;
+    const rC =pie.ringsCount;
+    return iR*2+(rH+sP)*rC*2+0.14*((rH+sP)*rC+iR);
+  }
+
+  function positionPie() {
+    let g =tabBox.screenGeometry;
+    const validScreen =g && g.width>0 && g.height>0;
+    const naturalSize =naturalPieSize();
+    let fit =1.0;
+
+    if ( validScreen ) {
+      const margin =0.95;
+      fit =Math.min(1.0, g.width*margin/naturalSize, g.height*margin/naturalSize);
+    }
+    pie.screenFit =fit;
+    const size =naturalSize*fit;
+
+    let ax, ay;
+    if ( pie.centerOnScreen && validScreen ) {
+      ax =g.x+g.width/2;
+      ay =g.y+g.height/2;
+    } else if ( tabBox.openAnchor ) {
+      ax =tabBox.openAnchor.x;
+      ay =tabBox.openAnchor.y;
+    } else {
+      ax =KWin.Workspace.cursorPos.x;
+      ay =KWin.Workspace.cursorPos.y;
+    }
+
+    wnd.x =ax-size/2;
+    wnd.y =ay-size/2;
+    if ( validScreen ) {
+      wnd.x =Math.max(g.x, Math.min(wnd.x, g.x+g.width-size));
+      wnd.y =Math.max(g.y, Math.min(wnd.y, g.y+g.height-size));
+    }
+  }
+
+  Timer {
+    id: repositionTimer
+    interval: 0
+    onTriggered: tabBox.positionPie();
+  }
+
+  function requestReposition() {
+    if ( !repositionTimer.running ) { repositionTimer.start(); }
+  }
+
   onVisibleChanged: {
     if ( visible ) {
       // reset current BEFORE updateData so bindings re-evaluate after delegates are created
       pie.current =-1;
       pie.screenFit =1.0;
+      tabBox.openAnchor =Qt.point(KWin.Workspace.cursorPos.x, KWin.Workspace.cursorPos.y);
       pie.updateData();
-      let g =tabBox.screenGeometry;
-      const validScreen =g && g.width>0 && g.height>0;
-      // shrink further if the natural size (many windows -> many rings) would
-      // overflow the screen - sizeFactor alone floors at 0.55 and doesn't know
-      // about screen size
-      if ( validScreen ) {
-        const margin =0.95;
-        const fit =Math.min(1.0, g.width*margin/pie.implicitWidth, g.height*margin/pie.implicitHeight);
-        if ( fit<1.0 ) { pie.screenFit =fit; }
-      }
-      // center on screen or cursor, then clamp to the screen so the pie never opens off-screen
-      let cx, cy;
-      if ( pie.centerOnScreen && validScreen ) {
-        cx =g.x+g.width/2-pie.implicitWidth/2;
-        cy =g.y+g.height/2-pie.implicitHeight/2;
-      } else {
-        cx =KWin.Workspace.cursorPos.x-pie.implicitWidth/2;
-        cy =KWin.Workspace.cursorPos.y-pie.implicitHeight/2;
-      }
-      if ( validScreen ) {
-        wnd.x =Math.max(g.x, Math.min(cx, g.x+g.width-pie.implicitWidth));
-        wnd.y =Math.max(g.y, Math.min(cy, g.y+g.height-pie.implicitHeight));
-      } else {
-        wnd.x =cx;
-        wnd.y =cy;
-      }
+      positionPie();
       wnd.visible =true;
       pie.opacity =1.0;
       // restore current after Repeater created delegates, otherwise itemAt(current)==null
