@@ -156,8 +156,12 @@ Rectangle {
     }
 
     onClicked: (mouse)=>{
-      if ( mouse.button===Qt.MiddleButton ) { pie.closeRequested(pie.current); }
-      else { pie.clicked(mouse); }
+      // hit-test the click itself: pie.current falls back to the keyboard selection,
+      // so it isn't always the piece under the cursor
+      const idx =getPieIdx(mouse.x, mouse.y);
+      if ( idx<0 ) { return; }
+      if ( mouse.button===Qt.MiddleButton ) { pie.closeRequested(idx); }
+      else { pie.current =idx; pie.clicked(mouse); }
     }
 
     onWheel: (wheel)=>{
