@@ -222,7 +222,8 @@ Rectangle {
             }
             return null;
         }
-        caption: kwinWindow ? kwinWindow.caption : model.caption
+        // the desktop entry has no useful window caption, keep the model's "Peek at Desktop"
+        caption: (kwinWindow && !kwinWindow.desktopWindow) ? kwinWindow.caption : model.caption
         minimized: model.minimized
         isSelected: pie.current === index
         // selected piece renders on top so accent ring isn't covered by neighbors
