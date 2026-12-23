@@ -11,7 +11,7 @@ A circular Alt+Tab switcher for KDE Plasma 6.
   <sub>Wallpapers: <a href="https://basicappleguy.com/basicappleblog/topographic-amoeba">Topographic Amoeba</a> by Basic Apple Guy, <a href="https://www.reddit.com/r/wallpaper/comments/kcffkg/1920x1080_penguin_linux_wallpaper_dark_light_svg/">Penguin Linux Wallpaper</a> via r/wallpaper</sub>
 </p>
 
-Windows are arranged as pie slices around the cursor. Hover to select, click to activate, middle-click to close. Works with keyboard, mouse, and scroll wheel.
+Windows are arranged as pie slices in the center of the screen, or around the cursor if you prefer (`centerOnScreen: false`). Hover to select, click to activate, middle-click to close. Works with keyboard, mouse, and scroll wheel.
 
 ## Installation
 
@@ -80,7 +80,7 @@ Not tested on other Plasma 6.x point releases - reports welcome.
 
 ## Features
 
-- Pie-slice window layout centered on cursor (configurable to center on screen)
+- Pie-slice window layout centered on screen by default, or around the cursor (`centerOnScreen: false`)
 - Live window thumbnails (icons for minimized windows)
 - Mouse hover, click, scroll wheel, and keyboard navigation
 - Multi-ring layout when you have more than 8 windows

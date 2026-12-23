@@ -1,9 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Bug fix
+- Fixed the pie drifting off-center when it resized while open, such as when a window was closed from the switcher (#4, thanks LucasTippelt)
+
 ## 1.1.0
 
 ### New feature
-- Added `centerOnScreen` option (default: `false`) — when enabled, the pie switcher centers on the active screen instead of following the cursor. Set `centerOnScreen: true` in `contents/ui/Pie.qml` or override on the `Pie` instance in `main.qml`.
+- Added `centerOnScreen` option (default: `true`) — when enabled, the pie switcher centers on the active screen instead of following the cursor. Set `centerOnScreen: false` in `contents/ui/Pie.qml` or override on the `Pie` instance in `main.qml`.
 
 ## 1.0
 
