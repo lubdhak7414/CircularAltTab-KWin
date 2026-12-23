@@ -24,6 +24,7 @@ Install from System Settings → Window Management → Task Switcher → Get New
 Download the latest release zip from the [Releases page](https://github.com/lubdhak7414/CircularAltTab-KWin/releases/latest) and extract it:
 
 ```bash
+mkdir -p ~/.local/share/kwin/tabbox
 unzip CircularAltTab-KWin-*.zip -d ~/.local/share/kwin/tabbox/
 ```
 
@@ -33,14 +34,19 @@ Or using `kpackagetool6`:
 kpackagetool6 --install CircularAltTab-KWin-*.zip --type KWin/WindowSwitcher
 ```
 
+If it is already installed, use `--upgrade` instead of `--install`.
+
 ### Option 3 - Manual
 
 ```bash
 git clone https://github.com/lubdhak7414/CircularAltTab-KWin.git
+mkdir -p ~/.local/share/kwin/tabbox
 cp -r CircularAltTab-KWin ~/.local/share/kwin/tabbox/circularalttab
 ```
 
 Then select "Circular Alt+Tab" in System Settings → Window Management → Task Switcher.
+
+After updating, log out and back in. KWin keeps the old version loaded until it restarts.
 
 Requires `qt6-5compat` for the opacity mask rendering:
 ```bash
@@ -123,13 +129,11 @@ Pie {
 
 ## Development
 
-Pure QML, no build step. Edit files in place, then reload:
+Pure QML, no build step. Edit files in place, then restart KWin to load the changes. KWin caches the switcher, so restarting `plasmashell` or reconfiguring KWin is not enough.
+
+Log out and back in, or run this (it may close running apps):
 
 ```bash
-# Safe - reloads Plasma shell only
-plasmashell --replace
-
-# Nuclear - kills your session apps
 kwin_wayland --replace
 ```
 

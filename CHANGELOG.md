@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-### Bug fix
+### Bug fixes
 - Fixed the pie drifting off-center when it resized while open, such as when a window was closed from the switcher (#4, thanks LucasTippelt)
+- Fixed Alt+Tab selecting the wrong window when the pie opened under the cursor, most noticeable with 9 or more windows
+- Fixed click and middle-click acting on the highlighted window when the cursor was over another piece, the center hole, or a gap
+- Fixed the empty caption on the "Peek at Desktop" entry
 
 ## 1.1.0
 
