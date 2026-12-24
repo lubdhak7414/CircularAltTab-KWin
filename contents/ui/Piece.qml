@@ -81,14 +81,16 @@ Item {
       id: contentWrapper
       visible: !piece.minimized
       opacity: 0.75
-      // centered on the ring, like the icon
-      y: (rOut-rIn)/2-height/2
+      // centered on the slice box
+      y: sliceH/2-height/2
       anchors.horizontalCenter: parent.horizontalCenter
       // the thumbnail is turned upright, so it must cover the slice box as seen at that angle
       readonly property double c: Math.abs(Math.cos(piece.rotation*Math.PI/180))
       readonly property double s: Math.abs(Math.sin(piece.rotation*Math.PI/180))
-      readonly property double h: (rOut-rIn+40)*c + parent.width*s
-      readonly property double w: parent.width*c + (rOut-rIn+40)*s
+      // from the top of the item down to the inner corners of the slice
+      readonly property double sliceH: rOut+6-rIn*Math.cos(angle2)
+      readonly property double h: sliceH*c + parent.width*s
+      readonly property double w: parent.width*c + sliceH*s
       // guard against zero-division before thumbnail has a size
       readonly property double k: (thumb.implicitWidth>0 && thumb.implicitHeight>0)
           ? Math.max(h/thumb.implicitHeight, w/thumb.implicitWidth) : 1.0
