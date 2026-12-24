@@ -17,7 +17,6 @@ KWin.TabBoxSwitcher {
 
     Pie {
       id: pie
-      model: tabBox.model
       bg.color: Qt.rgba(Kirigami.Theme.backgroundColor.r,
                         Kirigami.Theme.backgroundColor.g,
                         Kirigami.Theme.backgroundColor.b,
@@ -187,6 +186,7 @@ KWin.TabBoxSwitcher {
 
   onVisibleChanged: {
     if ( visible ) {
+      pie.model =tabBox.model;
       // reset current BEFORE updateData so bindings re-evaluate after delegates are created
       pie.current =-1;
       pie.screenFit =1.0;
@@ -200,6 +200,8 @@ KWin.TabBoxSwitcher {
       showSelectTimer.restart();
     } else {
       pie.opacity =0.0;
+      // KWin has already unmapped the window; drop the slices so their thumbnails stop keeping windows awake
+      pie.model =null;
     }
   }
 

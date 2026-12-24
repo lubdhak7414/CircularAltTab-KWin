@@ -102,6 +102,8 @@ Rectangle {
   }
 
   function updateData() {
+    // released while hidden: keep the last layout, so the next open does not animate from scratch
+    if ( !pieces.model ) { return; }
     let rp = computeRingPieces();
     if ( JSON.stringify(rp) !== JSON.stringify(pie.ringPieces) ) {
       pie.ringPieces = rp;
