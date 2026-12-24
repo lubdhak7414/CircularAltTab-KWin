@@ -9,7 +9,7 @@
 - Fixed the empty caption on the "Peek at Desktop" entry
 - Fixed window titles being rendered as rich text, which let a title load remote images
 - Fixed the switcher keeping its slices and live thumbnails after it was hidden, which stopped windows from being suspended
-- Fixed black bands in the side slices
+- Fixed black bands in the slices
 - Added the missing graphics reset handler, so a GPU reset does not take down KWin
 
 ## 1.1.0
