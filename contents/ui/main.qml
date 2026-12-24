@@ -123,6 +123,8 @@ KWin.TabBoxSwitcher {
           wrapMode: Text.Wrap
           maximumLineCount: 3
           elide: Text.ElideRight
+          // captions come from the windows themselves: never parse them as markup
+          textFormat: Text.PlainText
           font.family: Kirigami.Theme.defaultFont.family
           font.pointSize: Math.round(Kirigami.Theme.defaultFont.pointSize*pie.captionFontScale)
           color: Kirigami.Theme.textColor
