@@ -69,7 +69,8 @@ KWin.TabBoxSwitcher {
         readonly property bool hasTarget: !isNaN(targetAngle)
         // hold last angle when cursor leaves (no snap-to-top flicker)
         property double lastAngle: 0
-        onTargetAngleChanged: if ( hasTarget ) { lastAngle =targetAngle; }
+        // hasTarget may not be updated yet here; a NaN would leave the needle blank
+        onTargetAngleChanged: if ( !isNaN(targetAngle) ) { lastAngle =targetAngle; }
 
         Canvas {
           id: needle
