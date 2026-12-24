@@ -15,6 +15,10 @@ KWin.TabBoxSwitcher {
     flags: Qt.BypassWindowManagerHint | Qt.FramelessWindowHint
     color: "transparent"
 
+    onSceneGraphError: () => {
+      // This slot is intentionally left blank, otherwise QtQuick may post a qFatal() message on a graphics reset.
+    }
+
     Pie {
       id: pie
       bg.color: Qt.rgba(Kirigami.Theme.backgroundColor.r,
