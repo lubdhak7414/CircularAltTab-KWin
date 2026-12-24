@@ -190,6 +190,7 @@ KWin.TabBoxSwitcher {
 
   onVisibleChanged: {
     if ( visible ) {
+      releaseTimer.stop();
       pie.model =tabBox.model;
       // reset current BEFORE updateData so bindings re-evaluate after delegates are created
       pie.current =-1;
@@ -204,9 +205,16 @@ KWin.TabBoxSwitcher {
       showSelectTimer.restart();
     } else {
       pie.opacity =0.0;
-      // KWin has already unmapped the window; drop the slices so their thumbnails stop keeping windows awake
-      pie.model =null;
+      releaseTimer.restart();
     }
+  }
+
+  // drop the slices so their thumbnails stop keeping windows awake. Deferred: this handler runs
+  // while the window is still mapped, and emptying the pie there leaves a blank disc fading out
+  Timer {
+    id: releaseTimer
+    interval: 0
+    onTriggered: if ( !tabBox.visible ) { pie.model =null; }
   }
 
   Timer {
